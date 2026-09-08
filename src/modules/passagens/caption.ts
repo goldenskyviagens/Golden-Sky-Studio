@@ -65,12 +65,12 @@ export function buildCaption(op: FlightOption | undefined, taxas: TaxaParcela[])
   const descontoPix = destaqueRow && precoPixNum > 0 ? Math.round((1 - precoPixNum / destaqueRow.total) * 100) : null;
 
   txt += `💰 *INVESTIMENTO PARA GARANTIR AGORA:*\n`;
-  txt += `🟢 R$ ${fmtMoney(op.precoPix)} NO PIX\n`;
-  txt += `À vista${descontoPix && descontoPix > 0 ? ` • ${descontoPix}% de desconto` : ""}\n\n`;
   if (destaqueRow) {
     txt += `💳 ${op.parcelaDestaque}X DE R$ ${fmtMoney(destaqueRow.valor)} SEM JUROS\n`;
     txt += `Total: R$ ${fmtMoney(destaqueRow.total)}\n\n`;
   }
+  txt += `🟢 R$ ${fmtMoney(op.precoPix)} NO PIX\n`;
+  txt += `À vista${descontoPix && descontoPix > 0 ? ` • ${descontoPix}% de desconto` : ""}\n\n`;
   txt += `⚠️ *Valor sujeito a alteração sem aviso prévio e disponibilidade.*`;
 
   return txt;
