@@ -49,9 +49,8 @@ export const BAGAGEM_PRESETS = [
   { id: "item", label: "Item pessoal 10kg", linhas: ["Item pessoal 10kg"] },
   { id: "mala12", label: "Item pessoal 10kg + Mala 12kg", linhas: ["Item pessoal 10kg", "Mala de 12kg"] },
   { id: "mala10", label: "Item pessoal 10kg + Mala 10kg", linhas: ["Item pessoal 10kg", "Mala de 10kg"] },
-  { id: "mala23", label: "Item pessoal 10kg + Mala despachada de 23kg", linhas: ["Item pessoal 10kg", "Mala despachada de 23kg"] },
-  { id: "mala23x2", label: "Item pessoal 10kg + (2x) Mala despachada de 23kg", linhas: ["Item pessoal 10kg", "2x Mala despachada de 23kg"] },
-  { id: "mala23x3", label: "Item pessoal 10kg + (3x) Mala despachada de 23kg", linhas: ["Item pessoal 10kg", "3x Mala despachada de 23kg"] },
+  { id: "mala10_23", label: "Item pessoal 10kg + Mala 10kg + Mala 23kg", linhas: ["Item pessoal 10kg", "Mala de 10kg", "Mala despachada de 23kg"] },
+  { id: "mala12_23", label: "Item pessoal 10kg + Mala 12kg + Mala 23kg", linhas: ["Item pessoal 10kg", "Mala de 12kg", "Mala despachada de 23kg"] },
   { id: "custom", label: "Personalizado...", linhas: [] as string[] },
 ];
 
