@@ -311,7 +311,13 @@ export function isRoundTrip(trechos: Trecho[]): boolean {
   if (trechos.length < 2) return false;
   const first = trechos[0];
   const last = trechos[trechos.length - 1];
-  const firstOrigin = first.segmentos[0]?.origemCidade || "";
-  const lastDest = last.segmentos[last.segmentos.length - 1]?.destino || "";
-  return Boolean(firstOrigin) && lastDest === firstOrigin;
+  const firstOrigin = cityKey(first.segmentos[0]?.origemCidade);
+  const firstDest = cityKey(first.segmentos[first.segmentos.length - 1]?.destino);
+  const lastOrigin = cityKey(last.segmentos[0]?.origemCidade);
+  const lastDest = cityKey(last.segmentos[last.segmentos.length - 1]?.destino);
+  // Ida/volta de verdade: a volta parte de onde a ida chegou E termina onde a
+  // ida começou. Se só o fim bate (ex: SP → Vitória da Conquista, depois
+  // Governador Valadares → SP), é open-jaw — cada trecho tem rota própria e
+  // precisa aparecer assim na legenda.
+  return Boolean(firstOrigin) && lastDest === firstOrigin && lastOrigin === firstDest;
 }
