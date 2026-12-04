@@ -64,8 +64,12 @@ export function buildCaption(op: FlightOption | undefined, taxas: TaxaParcela[])
   // rotulado "sem juros", e só o preço cheio aparece (sem valor da parcela).
   txt += `💰 *INVESTIMENTO PARA GARANTIR AGORA:*\n`;
   if (destaqueRow) {
+    const precoPixNum = Number(op.precoPix);
+    const descontoPix = precoPixNum > 0 ? Math.round((1 - precoPixNum / destaqueRow.total) * 100) : 0;
     txt += `💳 R$ ${fmtMoney(destaqueRow.total)} EM ATÉ ${op.parcelaDestaque}X SEM JUROS\n`;
-    txt += `🟢 R$ ${fmtMoney(op.precoPix)} COM DESCONTO NO PIX\n\n`;
+    txt += `🟢 R$ ${fmtMoney(op.precoPix)} COM DESCONTO NO PIX\n`;
+    if (descontoPix > 0) txt += `À vista • ${descontoPix}% de desconto\n`;
+    txt += `\n`;
   } else {
     txt += `🟢 R$ ${fmtMoney(op.precoPix)} NO PIX\n\n`;
   }
