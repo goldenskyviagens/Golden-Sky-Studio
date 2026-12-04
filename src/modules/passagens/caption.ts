@@ -58,19 +58,17 @@ export function buildCaption(op: FlightOption | undefined, taxas: TaxaParcela[])
 
   const table = installmentTable(op.precoPix, taxas);
   const destaqueRow = table.find((r) => r.n === Number(op.parcelaDestaque));
-  const precoPixNum = Number(op.precoPix);
+
   // A taxa do cartão já vem embutida no total (nunca aparece separada pro
   // cliente) — por isso qualquer parcelamento mostrado na legenda é sempre
-  // rotulado "sem juros", independente do número de parcelas escolhido.
-  const descontoPix = destaqueRow && precoPixNum > 0 ? Math.round((1 - precoPixNum / destaqueRow.total) * 100) : null;
-
+  // rotulado "sem juros", e só o preço cheio aparece (sem valor da parcela).
   txt += `💰 *INVESTIMENTO PARA GARANTIR AGORA:*\n`;
   if (destaqueRow) {
-    txt += `💳 ${op.parcelaDestaque}X DE R$ ${fmtMoney(destaqueRow.valor)} SEM JUROS\n`;
-    txt += `Total: R$ ${fmtMoney(destaqueRow.total)}\n\n`;
+    txt += `💳 R$ ${fmtMoney(destaqueRow.total)} EM ATÉ ${op.parcelaDestaque}X SEM JUROS\n`;
+    txt += `🟢 R$ ${fmtMoney(op.precoPix)} COM DESCONTO NO PIX\n\n`;
+  } else {
+    txt += `🟢 R$ ${fmtMoney(op.precoPix)} NO PIX\n\n`;
   }
-  txt += `🟢 R$ ${fmtMoney(op.precoPix)} NO PIX\n`;
-  txt += `À vista${descontoPix && descontoPix > 0 ? ` • ${descontoPix}% de desconto` : ""}\n\n`;
   txt += `⚠️ *Valor sujeito a alteração sem aviso prévio e disponibilidade.*`;
 
   return txt;
