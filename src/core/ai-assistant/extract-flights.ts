@@ -20,7 +20,7 @@ const EXTRACTION_PROMPT_TEMPLATE = (count: number, hoje: string) => `Você está
           "data": "DD/MM/AAAA",
           "duracaoTotal": "duração total do trecho, ex: 7h10",
           "segmentos": [
-            { "cia": "GOL"/"LATAM"/"AZUL", "numeroVoo": "ex: G31687", "origemCidade": "nome da cidade de origem, NUNCA sigla IATA", "destino": "nome da cidade de destino, NUNCA sigla IATA", "origemAeroporto": "ex: JPA · Aeroporto Presidente Castro Pinto (IATA + nome do aeroporto, se visível na imagem)", "destinoAeroporto": "ex: GRU · Aeroporto Internacional de Guarulhos", "saida": "HH:MM", "chegada": "HH:MM", "duracaoVoo": "ex: 3h30" }
+            { "cia": "companhia aérea exatamente como aparece no print, ou vazio se não aparecer", "numeroVoo": "ex: G31687", "origemCidade": "nome da cidade de origem, NUNCA sigla IATA", "destino": "nome da cidade de destino, NUNCA sigla IATA", "origemAeroporto": "ex: JPA · Aeroporto Presidente Castro Pinto (IATA + nome do aeroporto, se visível na imagem)", "destinoAeroporto": "ex: GRU · Aeroporto Internacional de Guarulhos", "saida": "HH:MM", "chegada": "HH:MM", "duracaoVoo": "ex: 3h30" }
           ],
           "conexoes": [
             { "local": "cidade da conexão", "iata": "sigla IATA do aeroporto de conexão, ex: GRU", "duracao": "ex: 1h50" }
@@ -36,6 +36,7 @@ IMPORTANTE:
 - "origemCidade" e "destino" devem ser SEMPRE o nome da cidade (ex: "João Pessoa", "São Paulo", "Foz do Iguaçu"), NUNCA a sigla do aeroporto (não use JPA, GRU, IGU etc).
 - Cada trecho tem 1 "segmento" se for voo direto, ou 2+ segmentos se tiver conexão — nesse caso o número de "conexoes" é sempre (número de segmentos - 1), na ordem entre cada par de segmentos consecutivos, com o tempo de espera no aeroporto de conexão.
 - Sempre inclua o número do voo de cada segmento quando visível na imagem.
+- "cia": só preencha com a companhia que está ESCRITA ou com logo claramente visível naquele segmento no print. NUNCA deduza, chute ou complete a companhia pelo número do voo, pela rota ou por ser a mais comum — se não aparecer no print, deixe "cia" vazio.
 - Para o campo "iata" de cada conexão, identifique o aeroporto exato onde a escala acontece (ex: São Paulo tem GRU e CGH, Rio de Janeiro tem GIG e SDU) — use o código IATA visível na imagem para não deixar ambíguo qual aeroporto da cidade é.
 - Preste atenção especial quando a conexão envolve troca de aeroporto (o "destinoAeroporto" de um segmento é diferente do "origemAeroporto" do segmento seguinte, mesmo sendo a mesma cidade — ex: chega em CGH e o próximo voo sai de GRU). Extraia os códigos IATA de cada segmento exatamente como aparecem na imagem, sem igualar os dois só porque é a mesma cidade — essa informação é crítica pro cliente.
 - Quando o print mostra a conexão só pelo código IATA (ex: "Conexão · CNF"), sem nome de cidade, identifique a cidade REAL daquele aeroporto (ex: CNF = Belo Horizonte/Confins, CGH e GRU = São Paulo, GIG e SDU = Rio de Janeiro, VCP = Campinas, BSB = Brasília). NUNCA chute uma cidade parecida ou aleatória. Essa cidade é o "destino" do segmento anterior, a "origemCidade" do segmento seguinte e o "local" da conexão. Se não tiver certeza de qual cidade o código representa, escreva o próprio código IATA no lugar do nome em vez de inventar.

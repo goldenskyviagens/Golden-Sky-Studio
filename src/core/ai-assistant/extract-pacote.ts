@@ -24,7 +24,7 @@ Extraia em JSON PURO, sem texto antes/depois, sem markdown, neste formato exato:
         "data": "DD/MM/AAAA",
         "duracaoTotal": "duração total do trecho, ex: 7h10",
         "segmentos": [
-          { "cia": "GOL"/"LATAM"/"AZUL"/etc, "numeroVoo": "ex: G31687", "origemCidade": "nome da cidade de origem, NUNCA sigla IATA", "destino": "nome da cidade de destino, NUNCA sigla IATA", "origemAeroporto": "ex: JPA · Aeroporto Presidente Castro Pinto (IATA + nome, se visível)", "destinoAeroporto": "ex: GRU · Aeroporto Internacional de Guarulhos", "saida": "HH:MM", "chegada": "HH:MM", "duracaoVoo": "ex: 3h30" }
+          { "cia": "companhia aérea exatamente como aparece no print, ou vazio se não aparecer (NUNCA deduza a companhia)", "numeroVoo": "ex: G31687", "origemCidade": "nome da cidade de origem, NUNCA sigla IATA", "destino": "nome da cidade de destino, NUNCA sigla IATA", "origemAeroporto": "ex: JPA · Aeroporto Presidente Castro Pinto (IATA + nome, se visível)", "destinoAeroporto": "ex: GRU · Aeroporto Internacional de Guarulhos", "saida": "HH:MM", "chegada": "HH:MM", "duracaoVoo": "ex: 3h30" }
         ],
         "conexoes": [
           { "local": "cidade da conexão", "iata": "sigla IATA do aeroporto de conexão", "duracao": "ex: 1h50" }
